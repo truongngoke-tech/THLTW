@@ -1,0 +1,56 @@
+﻿@model THLTW.Models.Vehicle
+
+@{
+    ViewData["Title"] = "Xóa hồ sơ vi phạm";
+}
+
+<div class="alert alert-danger border-2 shadow-sm d-flex align-items-center">
+    <div class="me-3 display-6">⚠️</div>
+    <div>
+        <h4 class="alert-heading fw-bold">YÊU CẦU XÁC NHẬN TIÊU HỦY</h4>
+        <p class="mb-0">Đồng chí đang thực hiện lệnh xóa hồ sơ vi phạm khỏi hệ thống. Hành động này yêu cầu sự cẩn trọng.</p>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-dark text-white fw-bold">
+        CHI TIẾT HỒ SƠ #@Model.Id
+    </div>
+    <div class="card-body bg-light">
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold text-muted text-uppercase">Biển số phương tiện:</div>
+            <div class="col-sm-8"><span class="badge bg-primary fs-6">@Model.BienSoXe</span></div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold text-muted text-uppercase">Loại phương tiện:</div>
+            <div class="col-sm-8">@(Model.VehicleType?.Name ?? "N/A")</div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold text-muted text-uppercase">Thời gian vi phạm:</div>
+            <div class="col-sm-8">@Model.ThoiGianViPham.ToString("dd/MM/yyyy HH:mm")</div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold text-muted text-uppercase">Trạng thái xử lý:</div>
+            <div class="col-sm-8">
+                @if (Model.TrangThai)
+                {
+                    <span class="text-success fw-bold">● Đã xử lý hoàn tất</span>
+                }
+                else
+                {
+                    <span class="text-danger fw-bold">● Đang chờ giải quyết</span>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="card-footer bg-white py-3">
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger px-4 fw-bold">XÁC NHẬN XÓA</button>
+            <a asp-action="Index" class="btn btn-secondary px-4 ms-2">HỦY LỆNH</a>
+        </form>
+    </div>
+</div>

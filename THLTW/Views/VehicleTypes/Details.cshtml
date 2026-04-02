@@ -1,0 +1,42 @@
+﻿@model THLTW.Models.Vehicle
+
+@{
+    ViewData["Title"] = "Chi tiết vi phạm";
+}
+
+<h2 class="mt-4">Chi tiết vi phạm: @Model.BienSoXe</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row card p-3 shadow-sm">
+            <dt class="col-sm-4">Biển số xe:</dt>
+            <dd class="col-sm-8 fw-bold text-danger">@Model.BienSoXe</dd>
+
+            <dt class="col-sm-4">Loại phương tiện:</dt>
+            <dd class="col-sm-8">@Model.VehicleType?.Name</dd>
+
+            <dt class="col-sm-4">Thời gian:</dt>
+            <dd class="col-sm-8">@Model.ThoiGianViPham.ToString("dd/MM/yyyy HH:mm")</dd>
+
+            <dt class="col-sm-4">Nội dung vi phạm:</dt>
+            <dd class="col-sm-8">@Model.NoiDung</dd>
+        </dl>
+    </div>
+
+    <div class="col-md-6 text-center">
+        <h5>Hình ảnh minh chứng</h5>
+        @if (!string.IsNullOrEmpty(Model.HinhAnh))
+        {
+            <img src="~/images/@Model.HinhAnh" class="img-fluid rounded border shadow" style="max-height: 400px;" />
+        }
+        else
+        {
+            <div class="alert alert-secondary">Không có hình ảnh đính kèm.</div>
+        }
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+</div>

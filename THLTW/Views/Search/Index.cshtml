@@ -1,0 +1,73 @@
+﻿@model THLTW.Models.Vehicle
+
+@{
+    ViewData["Title"] = "Tra cứu vi phạm";
+}
+
+<div class="text-center">
+    <h2 class="display-6">Hệ thống tra cứu phạt nguội</h2>
+    <p class="text-muted">Vui lòng nhập đúng định dạng biển số (VD: 54P6-13844)</p>
+</div>
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <form asp-action="Index" method="get" class="d-flex gap-2">
+            <input type="text" name="searchString" class="form-control"
+                   placeholder="Nhập biển số xe cần tìm..."
+                   value="@Context.Request.Query["searchString"]" />
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        </form>
+    </div>
+</div>
+
+<hr class="my-5" />
+
+@if (Model != null)
+{
+    <div class="card shadow-sm border-primary mx-auto" style="max-width: 600px;">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Kết quả tìm thấy</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Biển số xe:</dt>
+                <dd class="col-sm-8 text-danger fw-bold">@Model.BienSoXe</dd>
+
+                <dt class="col-sm-4">Loại xe:</dt>
+                <dd class="col-sm-8">@Model.VehicleType?.Name</dd>
+
+                <dt class="col-sm-4">Thời gian:</dt>
+                <dd class="col-sm-8">@Model.ThoiGianViPham.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-sm-4">Nội dung:</dt>
+                <dd class="col-sm-8">@Model.NoiDung</dd>
+
+                <dt class="col-sm-4">Trạng thái:</dt>
+                <dd class="col-sm-8">
+                    @if (Model.TrangThai)
+                    {
+                        <span class="badge bg-success">Đã nộp phạt / Xử lý</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Chưa xử lý</span>
+                    }
+                </dd>
+            </dl>
+
+            @if (!string.IsNullOrEmpty(Model.HinhAnh))
+            {
+                <div class="mt-3 text-center">
+                    <h6>Hình ảnh vi phạm:</h6>
+                    <img src="~/images/@Model.HinhAnh" class="img-fluid rounded border" style="max-height: 250px;" />
+                </div>
+            }
+        </div>
+    </div>
+}
+else if (ViewBag.Message != null)
+{
+    <div class="alert alert-danger text-center mx-auto" style="max-width: 600px;">
+        @ViewBag.Message
+    </div>
+}

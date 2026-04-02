@@ -1,0 +1,53 @@
+﻿@model IEnumerable<THLTW.Models.Vehicle>
+@{
+    ViewData["Title"] = "Hồ sơ nghiệp vụ";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="police-light">🚨 HỒ SƠ NGHIỆP VỤ VI PHẠM</h2>
+    <a asp-action="Create" class="btn btn-primary">➕ THÊM PHẢN ÁNH MỚI</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered shadow-sm bg-white">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>ID</th>
+                <th>Biển số xe</th>
+                <th>Loại phương tiện</th>
+                <th>Thời gian vi phạm</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center fw-bold">#@item.Id</td>
+                    <td class="fw-bold text-primary text-center">@item.BienSoXe</td>
+                    <td>@(item.VehicleType?.Name ?? "Chưa phân loại")</td>
+                    <td class="text-center">@item.ThoiGianViPham.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-center">
+                        @if (item.TrangThai)
+                        {
+                            <span class="badge bg-success">Đã xử lý</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Chưa xử lý</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white">Xem</a>
+                        @if (!item.TrangThai)
+                        {
+                            <a asp-action="XuLy" asp-route-id="@item.Id" class="btn btn-success btn-sm">Duyệt</a>
+                        }
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

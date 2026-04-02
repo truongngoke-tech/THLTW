@@ -1,0 +1,37 @@
+﻿@model THLTW.Models.VehicleType
+
+@{
+    ViewData["Title"] = "Chỉnh sửa loại phương tiện";
+}
+
+<h2 class="mt-4">Chỉnh sửa loại phương tiện</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label fw-bold">Tên loại phương tiện</label>
+                <input asp-for="Name" class="form-control" placeholder="Nhập tên loại mới..." />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Lưu thay đổi
+                </button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Quay lại danh sách</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

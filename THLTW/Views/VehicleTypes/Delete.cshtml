@@ -1,0 +1,34 @@
+﻿@model THLTW.Models.VehicleType
+
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<div class="alert alert-danger border-2 shadow">
+    <h3 class="text-danger fw-bold">⚠️ LỆNH TIÊU HỦY DANH MỤC</h3>
+    <p>Hệ thống yêu cầu xác nhận trước khi xóa loại phương tiện này khỏi cơ sở dữ liệu nghiệp vụ.</p>
+</div>
+
+<div class="card shadow-sm border-danger">
+    <div class="card-header bg-danger text-white fw-bold">
+        THÔNG TIN ĐỐI TƯỢNG CẦN XÓA
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Mã danh mục:</dt>
+            <dd class="col-sm-9">#@Model.Id</dd>
+
+            <dt class="col-sm-3">Tên phương tiện:</dt>
+            <dd class="col-sm-9 fw-bold">@Model.Name</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="mt-4 p-3 bg-light border rounded">
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <p class="text-muted"><i>Lưu ý: Hành động này không thể hoàn tác.</i></p>
+        <button type="submit" class="btn btn-danger px-4 fw-bold">XÁC NHẬN XÓA</button>
+        <a asp-action="Index" class="btn btn-secondary px-4">HỦY LỆNH</a>
+    </form>
+</div>

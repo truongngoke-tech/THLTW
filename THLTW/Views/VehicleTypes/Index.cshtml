@@ -1,0 +1,36 @@
+﻿@model IEnumerable<THLTW.Models.VehicleType>
+
+@{
+    ViewData["Title"] = "Danh mục đối tượng";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="police-light">📋 DANH MỤC LOẠI PHƯƠNG TIỆN</h2>
+    <a asp-action="Create" class="btn btn-primary">➕ THÊM LOẠI MỚI</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered shadow-sm bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th style="width: 15%">MÃ ĐỐI TƯỢNG</th>
+                <th>TÊN LOẠI PHƯƠNG TIỆN</th>
+                <th style="width: 25%" class="text-center">THAO TÁC</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-bold text-center">#@item.Id</td>
+                    <td>@item.Name</td>
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Sửa</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white">Chi tiết</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
